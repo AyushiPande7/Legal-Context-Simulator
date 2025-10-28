@@ -9,6 +9,46 @@ client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
 st.set_page_config(page_title="Legal Context Simulator", layout="wide")
 
+# 🎨 Custom CSS styling for better layout and readability
+st.markdown("""
+<style>
+/* Global background and font */
+body {
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', sans-serif;
+}
+section.main > div {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Title styling */
+h1 {
+    color: #2c3e50;
+}
+
+/* Clause card design */
+div[data-testid="stMarkdownContainer"] > div {
+    margin-bottom: 15px;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Highlighted keywords */
+mark {
+    background-color: #fff59d;
+    border-radius: 3px;
+    padding: 0 3px;
+}
+
+/* Info boxes and metrics */
+[data-testid="stMetricValue"] {
+    font-size: 1.4rem;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # Hide default sidebar toggle (">" icon)
 hide_sidebar_style = """
     <style>
@@ -50,14 +90,32 @@ if st.session_state.show_sidebar:
 st.title("Legal Context Simulator")
 st.write("Upload your contract PDF, set your goals, and analyze clauses.")
 
-# User-defined goal
-user_goal = st.selectbox(
-    "What is your top priority?",
-    ["Avoid termination", "Prefer clear communication", "Ensure confidentiality", "Limit liability"]
-)
+# 🧱 Create two columns: left (main) and right (instructions)
+col1, col2 = st.columns([2, 1])  # 2:1 ratio means left is wider
 
-# File uploader
-uploaded_file = st.file_uploader("Upload your PDF", type=["pdf"])
+# 👈 Left column — user input area
+with col1:
+    st.markdown("### 🎯 Step 1: Set Your Goal")
+    user_goal = st.selectbox(
+        "What is your top priority?",
+        ["Avoid termination", "Prefer clear communication", "Ensure confidentiality", "Limit liability"]
+    )
+
+    st.markdown("### 📄 Step 2: Upload Your Contract PDF")
+    uploaded_file = st.file_uploader("Upload your PDF", type=["pdf"])
+
+# 👉 Right column — instructions/help
+with col2:
+    st.markdown("### 📘 How to Use")
+    st.info(
+        """
+        1️⃣ **Choose your goal** – e.g., avoid termination  
+        2️⃣ **Upload** your contract PDF  
+        3️⃣ The app will extract & analyze clauses  
+        4️⃣ Scroll down to view the results  
+        """
+    )
+
 
 # Clause classification rules
 clause_labels = {
