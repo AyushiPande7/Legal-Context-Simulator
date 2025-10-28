@@ -69,13 +69,13 @@ with st.container():
 # Sidebar content (shown conditionally)
 if st.session_state.show_sidebar:
     with st.sidebar:
-        st.markdown("## 🧾 Legal Context Guide")
+        st.markdown("## Legal Context Guide")
         st.markdown("""
         This tool uses AI to help you:
-        - 📄 Extract clauses from contract PDFs  
-        - 🎯 Match them with your legal goals  
-        - ✅ Know if a clause supports or harms your objective  
-        - 📊 Get a summary
+        - Extract clauses from contract PDFs  
+        - Match them with your legal goals  
+        - Know if a clause supports or harms your objective  
+        - Get a summary
 
         ---  
         **How to Use**
@@ -95,18 +95,18 @@ col1, col2 = st.columns([2, 1])  # 2:1 ratio means left is wider
 
 # 👈 Left column — user input area
 with col1:
-    st.markdown("### 🎯 Step 1: Set Your Goal")
+    st.markdown("### Step 1: Set Your Goal")
     user_goal = st.selectbox(
         "What is your top priority?",
         ["Avoid termination", "Prefer clear communication", "Ensure confidentiality", "Limit liability"]
     )
 
-    st.markdown("### 📄 Step 2: Upload Your Contract PDF")
+    st.markdown("### Step 2: Upload Your Contract PDF")
     uploaded_file = st.file_uploader("Upload your PDF", type=["pdf"])
 
 # 👉 Right column — instructions/help
 with col2:
-    st.markdown("### 📘 How to Use")
+    st.markdown("### How to Use")
     st.info(
         """
         1️⃣ **Choose your goal** – e.g., avoid termination  
